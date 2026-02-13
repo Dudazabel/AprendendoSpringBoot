@@ -5,6 +5,8 @@ public class Usuario {
     public String nome;
     public int idade;
 
+    public int id;
+
     public Usuario(String nome, int idade) {
         this.nome = nome;
         this.idade = idade;
@@ -24,5 +26,13 @@ public class Usuario {
 
     public void setIdade(int idade) {
         this.idade = idade;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }

@@ -20,4 +20,10 @@ public class UsuarioService {
         return usuarioDAO.mostrarUsuario();
     }
 
+    public Usuario atualizarUsuario(Usuario usuario, int id) throws SQLException{
+        usuario.setId(id);
+        usuarioDAO.atualizarUsuario(usuario);
+        return usuario;
+    }
+
 }

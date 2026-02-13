@@ -4,10 +4,7 @@ import com.weg.olamundo.model.Usuario;
 import com.weg.olamundo.util.Conexao;
 import org.springframework.stereotype.Repository;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +12,7 @@ import java.util.List;
 public class UsuarioDAO {
 
     public static List<Usuario> mostrarUsuario()throws SQLException{
-        String query = "SELECT nome, idade FROM userr";
+        String query = "SELECT id, nome, idade FROM userr";
 
         List<Usuario> user = new ArrayList<>();
 
@@ -25,6 +22,7 @@ public class UsuarioDAO {
             ResultSet rs = stmt.executeQuery();
 
             while(rs.next()){
+                int id = rs.getInt("id");
                 String nome =  rs.getString("nome");
                 int idade = rs.getInt("idade");
 
@@ -37,11 +35,30 @@ public class UsuarioDAO {
     }
 
     public static void criarUsuario(Usuario usuario) throws SQLException{
-        String query = "INSERT INTO userr(nome, idade) VALUES (?,?)";
+        String query = "INSERT INTO userr(id, nome, idade) VALUES (?,?)";
 
         try(Connection conn = Conexao.conectar();
-            PreparedStatement stmt = conn.prepareStatement(query)){
+            PreparedStatement stmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)){
 
+            stmt.setInt(1, usuario.getId());
+            stmt.setString(2, usuario.getNome());
+            stmt.setInt(3, usuario.getIdade());
+            stmt.executeUpdate();
+
+            ResultSet rs = stmt.getGeneratedKeys();
+
+            if(rs.next()){
+
+            }
+
+        }
+    }
+
+    public void atualizarUsuario(Usuario usuario) throws SQLException{
+        String query = "UPDATE userr set nome = ?, idade = ? WHERE id = ?";
+
+        try(Connection conn = Conexao.conectar();
+        PreparedStatement stmt = conn.prepareStatement(query)){
             stmt.setString(1, usuario.getNome());
             stmt.setInt(2, usuario.getIdade());
             stmt.executeUpdate();

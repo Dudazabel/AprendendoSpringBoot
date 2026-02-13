@@ -32,11 +32,20 @@ public class OlaMundoController {
 
     @PostMapping
     public void postUsuario(@RequestBody Usuario user){
-
         try{
             UsuarioDAO.criarUsuario(user);
         }catch(SQLException erro){
             erro.printStackTrace();
         }
+    }
+
+    @PutMapping("/{id}")
+    public Usuario putUsuario(@PathVariable int id, @RequestBody Usuario usuario){
+        try{
+            return service.atualizarUsuario(usuario, id);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }
